@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Key Wrapped — your SEPTA year</title>
+    <meta
+      name="description"
+      content="Turn your SEPTA Key trip history into a year-in-review — top routes, late-night taps, your transit persona. Runs entirely in your browser."
+    />
+    <link rel="stylesheet" href="./css/app.css" />
+  </head>
+  <body>
+    <div id="screen-import" class="screen screen--import">
+      <main class="wrap">
+        <p class="brand">KEY WRAPPED</p>
+        <h1 class="hero">Your SEPTA year,<br />wrapped.</h1>
+        <p class="lede">
+          Top routes, late-night taps, the stop you call home — built from your own SEPTA Key trip history. Everything
+          happens in this browser. Nothing is uploaded.
+        </p>
+
+        <section class="panel">
+          <label class="label" for="trip-input">Paste your trip history</label>
+          <textarea
+            id="trip-input"
+            spellcheck="false"
+            placeholder="septakey.org → Trip History → select the whole list → copy → paste here"
+          ></textarea>
+          <div class="row">
+            <button id="btn-generate" class="primary" type="button">Make my wrapped</button>
+            <label class="filebtn ghost" for="file-input">
+              Open a file
+              <input id="file-input" type="file" accept=".json,.txt,.csv,.html,.htm,application/json,text/plain" hidden />
+            </label>
+            <button id="btn-sample" class="ghost" type="button">Try sample data</button>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <div id="saved-banner" class="saved hidden">
+            <span id="saved-text"></span>
+            <span class="saved-actions">
+              <button id="btn-resume" class="primary small" type="button">Continue</button>
+              <button id="btn-clear" class="ghost small" type="button">Clear</button>
+            </span>
+          </div>
+        </section>
+
+        <details class="howto">
+          <summary>How to get your trip history</summary>
+          <ol>
+            <li>Sign in at <a href="https://www.septakey.org" target="_blank" rel="noreferrer">septakey.org</a> and open <b>Trip History</b>.</li>
+            <li>Set the range to the last 12 months and show every row.</li>
+            <li>Select the whole list (click the first row, shift-click the last) and copy it.</li>
+            <li>Paste above and hit <b>Make my wrapped</b>. Month-at-a-time exports work too — paste one range per import.</li>
+          </ol>
+          <p>
+            Desktop shortcut: drag
+            <a id="bookmarklet-link" href="#" title="Drag me to the bookmarks bar">SEPTA → copy trips</a>
+            to your bookmarks bar, then click it on the Trip History page. It copies the page text; paste it above.
+          </p>
+          <p>
+            Best option: install the
+            <a href="./userscript/keywrapped.user.js">Key Wrapped userscript</a>
+            (Tampermonkey or Violentmonkey), sign in, open Trip History, and press the floating
+            <b>Generate my Key Wrapped</b> button. It pages through the history and opens this app with the trips loaded.
+          </p>
+          <p class="fine">
+            Unofficial project, not affiliated with SEPTA. Your trip data stays in this browser (localStorage) until you
+            clear it.
+          </p>
+        </details>
+      </main>
+    </div>
+
+    <div id="screen-story" class="screen screen--story hidden">
+      <header class="storybar">
+        <button id="btn-close" class="icon" type="button" aria-label="Back to import">←</button>
+        <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
+        <select id="story-year" aria-label="Choose year"></select>
+      </header>
+      <div id="card-host"></div>
+      <footer class="storynav">
+        <button id="btn-prev" class="icon" type="button" aria-label="Previous card">‹</button>
+        <span id="card-count" class="count"></span>
+        <button id="btn-next" class="icon" type="button" aria-label="Next card">›</button>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

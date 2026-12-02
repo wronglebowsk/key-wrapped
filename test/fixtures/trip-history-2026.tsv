@@ -1,0 +1,13 @@
+Entry Date	Entry Stop	Fare	Mode	Type	Route/Vehicle #
+Today 6:55 AM	Test Station 01	$2.90	Subway	Single Trip	L1/-
+Yesterday 6:12 PM	Test Station 02	$2.90	Trolley	Single Trip	T2/9045
+Nov 22, 2026 12:47 PM	Test Station 03	$2.90	Subway	Single Trip	B1/-
+Nov 22, 2026 10:14 AM	Test Station 04	$2.90	Subway	Single Trip	B1/-
+Nov 18, 2026 7:51 PM	Test Station 05	$2.90	Subway	Single Trip	B1/-
+Nov 18, 2026 5:16 PM	Test Station 06	$0.00	Subway	Transfer	L1/-
+Nov 18, 2026 4:27 PM	Test Station 07	$2.90	Trolley	Single Trip	T5/9104
+Nov 18, 2026 9:34 AM	Test Station 08	$0.00	Subway	Transfer	B1/-
+Nov 18, 2026 8:32 AM	Test Station 09	$2.90	Subway	Single Trip	B1/-
+Nov 17, 2026 6:46 AM	Test Station 10	$2.90	Subway	Single Trip	L1/-
+Nov 16, 2026 7:41 PM	Test Station 11	$2.90	Trolley	Single Trip	T4/9073
+Nov 10, 2026 8:41 PM	Test Station 12	$2.90	Subway	Single Trip	L1/-

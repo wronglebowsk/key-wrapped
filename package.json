@@ -1,0 +1,14 @@
+{
+  "name": "septa-wrapped",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Turn a SEPTA Key trip history into a year-in-review. Static, client-side, no uploads.",
+  "scripts": {
+    "test": "node --test test/",
+    "smoke": "node tools/smoke.mjs",
+    "poster": "node tools/poster.mjs",
+    "build": "node tools/build.mjs",
+    "serve": "python3 -m http.server 8099"
+  }
+}
