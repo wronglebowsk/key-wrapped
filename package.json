@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Turn a SEPTA Key trip history into a year-in-review. Static, client-side, no uploads.",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "smoke": "node tools/smoke.mjs",
     "poster": "node tools/poster.mjs",
     "build": "node tools/build.mjs",
